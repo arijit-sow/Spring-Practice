@@ -1,0 +1,8 @@
+package jsp.springmvc;
+
+public class Employee {
+	int employeeid;
+	String startDate;
+	String endDate;
+	
+}

@@ -1,0 +1,43 @@
+package jsp.springboot.dao;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Repository;
+
+import jsp.springboot.dto.ResponseStructure;
+import jsp.springboot.entity.Book;
+import jsp.springboot.repository.BookRepository;
+import jsp.springboot.service.PathVariable;
+
+@Repository
+public class BookDao {
+	
+	@Autowired
+	private BookRepository bookRepository;
+	
+	//insert a record
+	public Book saveBook(Book book) {
+		return bookRepository.save(book);
+	}
+	
+	//insert multiple record
+	public List<Book> saveAllBook(List<Book> book) {
+		return bookRepository.saveAll(book);
+	}
+	
+	//fetch all the records
+	public List<Book> getAllBooks(){
+		return bookRepository.findAll();
+		
+	}
+	
+	public Book getBookById( Integer id) {
+		return bookRepository.findById(id);
+		
+	}
+
+
+
+}

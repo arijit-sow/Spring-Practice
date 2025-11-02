@@ -1,0 +1,15 @@
+package core_context_dependency;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+
+public class ShapeApp {
+	@Autowired
+	@Qualifier(value="Triangle")
+	Shape shape;
+	public void display() {
+
+		System.out.println("display");
+		shape.side();
+	}
+}

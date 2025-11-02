@@ -1,0 +1,48 @@
+package jsp.springboot.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import jsp.springboot.dto.ResponseStructure;
+import jsp.springboot.entity.Book;
+import jsp.springboot.repository.BookRepository;
+import jsp.springboot.service.BookService;
+
+@RestController
+public class BookController {
+
+	@Autowired
+	private BookRepository bookRepository;
+	
+	//Spring Boot Layers
+	
+		@Autowired
+		private BookService bookService;
+		
+		
+		//Insert a record 
+		@PostMapping("/book")
+		public ResponseEntity<ResponseStructure<Book>> saveBook(@RequestBody Book book) {
+			return bookService.saveBook(book);
+		}
+		
+		//Save All Book
+		@PostMapping("/bookAll")
+		public  ResponseEntity<ResponseStructure<List<Book>>> saveAllBook(@RequestBody List<Book> book) {
+			return bookService.saveAllBook(book);
+			
+		}
+		
+		
+		//fetch all records 
+		@GetMapping("/book")
+		public ResponseEntity<ResponseStructure<List<Book>>> getAllBooks(){
+			return bookService.getAllBooks();
+		}
+}

@@ -1,0 +1,11 @@
+package jsp.springmvc;
+
+public class Food {
+	String Pizza;
+	String burger;
+	String sandwitch;
+	String Fries;
+	
+	int Quantity;
+	
+}

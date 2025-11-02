@@ -1,0 +1,16 @@
+package core_context_dependency;
+import java.beans.BeanProperty;
+import java.util.Scanner;
+
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+@ComponentScan(basePackages = "core_context_dependency")
+public class MyConfig {
+	@BeanProperty("scanner")
+	public Scanner getScanner() {
+		return new Scanner(System.in);
+	}
+
+}

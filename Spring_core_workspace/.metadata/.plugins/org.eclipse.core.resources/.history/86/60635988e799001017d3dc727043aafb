@@ -1,0 +1,11 @@
+package core_context_dependency;
+
+public class Realme implements Mobile {
+
+	@Override
+	public void ring() {
+		// TODO Auto-generated method stub
+
+	}
+
+}

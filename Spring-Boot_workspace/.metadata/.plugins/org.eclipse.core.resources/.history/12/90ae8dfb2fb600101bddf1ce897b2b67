@@ -1,0 +1,30 @@
+package jsp.springboot.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import jsp.springboot.dao.BookDao;
+import jsp.springboot.dto.ResponseStructure;
+import jsp.springboot.entity.Book;
+
+@Service
+public class BookService {
+	
+	@Autowired
+	private BookDao bookDao;
+	
+	public ResponseEntity<ResponseStructure<Book>> saveBook(Book book){
+		
+		ResponseStructure<Book> response = new ResponseStructure<Book>();
+		response.setStatusCode(HttpStatus.CREATED.value());
+		response.setMessage("Book Record Saved");
+		response.setData(bookDao.saveBook(book));
+
+		return new ResponseEntity<ResponseStructure<Book>>(response,HttpStatus.CREATED);
+		
+		
+	}
+
+}

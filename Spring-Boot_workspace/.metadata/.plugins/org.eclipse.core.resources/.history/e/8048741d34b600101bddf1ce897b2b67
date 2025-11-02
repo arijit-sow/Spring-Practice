@@ -1,0 +1,84 @@
+package jsp.springboot.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+import jsp.springboot.controller.IdNotFoundException;
+import jsp.springboot.controller.Optional;
+import jsp.springboot.controller.PathVariable;
+import jsp.springboot.dao.BookDao;
+import jsp.springboot.dto.ResponseStructure;
+import jsp.springboot.entity.Book;
+import jsp.springboot.exception.NoRecordAvailableException;
+
+@Service
+public class BookService {
+
+	@Autowired
+	private BookDao bookDao;
+
+	public ResponseEntity<ResponseStructure<Book>> saveBook(Book book){
+
+		ResponseStructure<Book> response = new ResponseStructure<Book>();
+		response.setStatusCode(HttpStatus.CREATED.value());
+		response.setMessage("Book Record Saved");
+		response.setData(bookDao.saveBook(book));
+
+		return new ResponseEntity<ResponseStructure<Book>>(response,HttpStatus.CREATED);
+	}
+
+
+	public ResponseEntity<ResponseStructure<List<Book>>> saveAllBook(@RequestBody List<Book> book) {
+
+		ResponseStructure<List<Book>> response = new ResponseStructure<>();
+
+		response.setStatusCode(HttpStatus.CREATED.value());
+		response.setMessage("Book Records Saved");
+		response.setData(bookDao.saveAllBook(book));
+
+		return new ResponseEntity<ResponseStructure<List<Book>>>(response,HttpStatus.CREATED);
+	}
+
+
+	//fetch all records using User defined class 
+	//ResponseStructure & A pre-defined class ResponseEntity 
+	//Using Custom Exception
+	public ResponseEntity<ResponseStructure<List<Book>>> getAllBooks(){
+		List<Book> books= bookDao.getAllBooks();
+		ResponseStructure<List<Book>> response = new ResponseStructure<List<Book>>();
+
+		if(!books.isEmpty()) {
+			response.setStatusCode(HttpStatus.OK.value());
+			response.setMessage("Book records saved");
+			response.setData(books);
+			return new ResponseEntity<ResponseStructure<List<Book>>>(response,HttpStatus.OK);
+		}
+		else 
+			throw new NoRecordAvailableException("Book Records Not Found ");
+	}
+
+
+	//Fetching a Record By Id using User defined class 
+	//ResponseStructure & A pre-defined class ResponseEntity 
+	//Using Custom Exception
+	@GetMapping("/book/{id}")
+	public ResponseEntity<ResponseStructure<Book>> getBookById(@PathVariable Integer id) {
+		Optional<Book> opt = bookRepository.findById(id);
+		ResponseStructure<Book> response = new ResponseStructure<Book>();
+
+		if(opt.isPresent()) {
+			response.setStatusCode(HttpStatus.OK.value());
+			response.setMessage("Book record retrieved" );
+			response.setData(opt.get());
+			return new ResponseEntity<ResponseStructure<Book>>(response,HttpStatus.OK);
+		}else 
+			throw new IdNotFoundException("Id : "+id+" Does not exist ");
+	}
+
+}

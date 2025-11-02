@@ -1,0 +1,15 @@
+package jsp.springboot.exception;
+
+public class NoRecordAvailableException extends RuntimeException{
+	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
+	public NoRecordAvailableException(String message) {
+		super(message);
+	}
+	
+
+}

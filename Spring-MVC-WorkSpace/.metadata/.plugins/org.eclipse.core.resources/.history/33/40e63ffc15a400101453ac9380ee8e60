@@ -1,0 +1,10 @@
+package jsp.springmvc;
+
+public class Student {
+	private String studentName;
+	private String studentId; 
+	private String studentAge;
+	private String studentGender; 
+	
+	
+}

@@ -1,0 +1,28 @@
+package jsp.springmvc;
+
+public class Employee {
+	int employeeid;
+	int startDate;
+	int endDate;
+	
+	public int getEmployeeid() {
+		return employeeid;
+	}
+	public void setEmployeeid(int employeeid) {
+		this.employeeid = employeeid;
+	}
+	public int getStartDate() {
+		return startDate;
+	}
+	public void setStartDate(int startDate) {
+		this.startDate = startDate;
+	}
+	public int getEndDate() {
+		return endDate;
+	}
+	public void setEndDate(int endDate) {
+		this.endDate = endDate;
+	}
+	
+
+}

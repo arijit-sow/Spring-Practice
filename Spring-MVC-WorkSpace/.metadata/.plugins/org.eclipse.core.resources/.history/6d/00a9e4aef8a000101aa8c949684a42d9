@@ -1,0 +1,63 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	 <h1>Login Form</h1>
+    <form action="./index.html">
+        <fieldset>
+            <label for="user">Username</label><br>
+            <input type="text" id="user"><br><br>
+            <label for="pwd">Password</label><br>
+            <input type="password" id="pwd"><br><br>
+            <button>Logins</button>
+        </fieldset>
+    </form>
+    <br><br>
+    <form>
+        <label for="txt">Text</label><br>
+        <input type="text" id="txt"><br><br>
+
+        <label for="pass">Password</label><br>
+        <input type="password" id="pass"><br><br>
+        
+        <label for="email">Email</label><br>
+        <input type="email" id="email"><br><br>
+
+        <label for="number">Number</label><br>
+        <input type="number" id="number"><br><br>
+        
+        <label for="dt">Date</label><br>
+        <input type="date" id="dt"><br><br>
+        
+        <label for="datetmstmp">Datetime Stamp</label><br>
+        <input type="datetime-local" type= id="datetmstmp"><br><br>
+        
+        <label for="file">FIle Upoad</label><br>
+        <input type="file"id="file" ><br><br>
+    </form>
+    
+    <form>
+        <h2>Courses [using "checkbox" type]</h2>
+        <input type="checkbox" id=="sql">
+        <label for="sql">SQL</label>
+        <input type="checkbox" id=="java">
+        <label for="java">JAVA</label>
+        <input type="checkbox" id=="reach">
+        <label for="reach">React</label>
+    </form>
+    <form>
+        <h2>Gender [Using "radio" type]</h2>
+        <input type="radio" id=="male" name="gender">
+        <label for="male">Male</label>
+        <input type="radio" id=="woman" name="gender">
+        <label for="woman">Woman</label>
+        <input type="radio" id=="other" name="gender">
+        <label for="other">Other</label>
+    </form>
+</body>
+</html>

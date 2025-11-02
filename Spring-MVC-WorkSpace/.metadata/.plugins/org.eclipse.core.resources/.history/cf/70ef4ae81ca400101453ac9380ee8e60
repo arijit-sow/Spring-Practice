@@ -1,0 +1,26 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Student Form</title>
+</head>
+<body>
+<h1>Employee login Form</h1>
+    <form action="save" method="post">
+              
+            <label>Student id</label><br>
+            <input type="text" name="studentId"><br>
+            
+            <label>Start Date</label><br>
+            <input type="date" name="studentAge"><br>
+            
+            <label>End date</label><br>
+            <input type="date" name="studentGender"><br><br>
+            
+            <button type="submit">Submit</button>
+    </form>   
+    
+</body>
+</html>

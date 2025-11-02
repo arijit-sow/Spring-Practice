@@ -1,0 +1,17 @@
+package core_context_dependency;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Component;
+
+@Component
+public class ShapeApp {
+	@Autowired
+	@Qualifier(value="triangle")
+	Shape shape;
+	public void display() {
+
+		System.out.println("display");
+		shape.side();
+	}
+}

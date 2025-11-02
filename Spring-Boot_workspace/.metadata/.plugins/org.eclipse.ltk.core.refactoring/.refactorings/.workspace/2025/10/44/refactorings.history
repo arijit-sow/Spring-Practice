@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Copy Project &apos;spring-crud-operation&apos;" description="Copy Project &apos;spring-crud-operation&apos;" destination="E:/Spring/Spring-Boot_workspace" element="/spring-crud-operation" flags="7" id="org.eclipse.ltk.core.refactoring.copyproject.resource" name="spring-crud-operation-Class-Work" stamp="1761634972945"/>&#x0A;<refactoring comment="Delete resource &apos;spring-crud-operation-Class-Work&apos;" deleteContents="false" description="Delete resource &apos;spring-crud-operation-Class-Work&apos;" element1="/spring-crud-operation-Class-Work" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1761895063555"/>
+</session>

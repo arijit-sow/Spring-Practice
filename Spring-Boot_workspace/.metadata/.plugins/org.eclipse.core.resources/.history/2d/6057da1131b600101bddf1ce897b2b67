@@ -1,0 +1,23 @@
+package jsp.springboot.dao;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
+import jsp.springboot.entity.Book;
+import jsp.springboot.repository.BookRepository;
+
+@Repository
+public class BookDao {
+	
+	@Autowired
+	private BookRepository bookRepository;
+	
+	public Book saveBook(Book book) {
+		return bookRepository.save(book);
+	}
+	
+	public Book saveAllBook(Book book) {
+		return bookRepository.save(book);
+	}
+
+}

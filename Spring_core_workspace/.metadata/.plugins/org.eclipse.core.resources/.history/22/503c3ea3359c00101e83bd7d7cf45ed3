@@ -1,0 +1,6 @@
+package core_context_dependency;
+
+
+public interface Mobile {
+	void ring();
+}

@@ -1,0 +1,72 @@
+package jsp.springboot.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import jsp.springboot.dao.BookDao;
+import jsp.springboot.dto.ResponseStructure;
+import jsp.springboot.entity.Book;
+import jsp.springboot.exception.NoRecordAvailableException;
+import jsp.springboot.exception.IdNotFoundException;
+
+@Service
+public class BookService {
+
+    @Autowired
+    private BookDao bookDao;
+
+    // save single record
+    public ResponseEntity<ResponseStructure<Book>> saveBook(Book book) {
+        ResponseStructure<Book> response = new ResponseStructure<>();
+        response.setStatusCode(HttpStatus.CREATED.value());
+        response.setMessage("Book record saved");
+        response.setData(bookDao.saveBook(book));
+
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+    // save multiple records
+    public ResponseEntity<ResponseStructure<List<Book>>> saveAllBook(List<Book> books) {
+        ResponseStructure<List<Book>> response = new ResponseStructure<>();
+        response.setStatusCode(HttpStatus.CREATED.value());
+        response.setMessage("All book records saved");
+        response.setData(bookDao.saveAllBook(books));
+
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+    // fetch all
+    public ResponseEntity<ResponseStructure<List<Book>>> getAllBooks() {
+        List<Book> books = bookDao.getAllBooks();
+        ResponseStructure<List<Book>> response = new ResponseStructure<>();
+
+        if (!books.isEmpty()) {
+            response.setStatusCode(HttpStatus.OK.value());
+            response.setMessage("All book records retrieved");
+            response.setData(books);
+            return new ResponseEntity<>(response, HttpStatus.OK);
+        } else {
+            throw new NoRecordAvailableException("No book records found");
+        }
+    }
+
+    // fetch by ID
+    public ResponseEntity<ResponseStructure<Book>> getBookById(Integer id) {
+        Optional<Book> opt = bookDao.getBookById(id);
+        ResponseStructure<Book> response = new ResponseStructure<>();
+
+        if (opt.isPresent()) {
+            response.setStatusCode(HttpStatus.OK.value());
+            response.setMessage("Book record retrieved");
+            response.setData(opt.get());
+            return new ResponseEntity<>(response, HttpStatus.OK);
+        } else {
+            throw new IdNotFoundException("Book with ID " + id + " not found");
+        }
+    }
+}

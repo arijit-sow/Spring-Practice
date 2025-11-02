@@ -1,0 +1,38 @@
+package jsp.springmvc;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.ModelAndView;
+
+import jakarta.servlet.http.HttpServletRequest;
+
+@Controller
+public class EmployeeController {
+	
+	@GetMapping("/login")
+	public String loginForm() { 
+		return "login.jsp";
+	}
+	String EmployeeId ="12345678";
+	String Password ="ABC@123";
+	
+	@PostMapping("/login")
+	public ModelAndView login(HttpServletRequest request) {
+		EmployeeId = request.getParameter("EmployeeId");
+		Password= request.getParameter("password");
+		
+		ModelAndView view = new ModelAndView("display.jsp");
+		view.addObject("EmployeeId",EmployeeId);
+		view.addObject("Password",Password);
+		return view;
+	}
+	
+	@PostMapping("/submit")
+	public ModelAndView saveStudent(@ModelAttribute Employee Employee) {
+		
+		ModelAndView mav = new ModelAndView("display-with-model-annotation.jsp");
+		return mav;
+	}
+}

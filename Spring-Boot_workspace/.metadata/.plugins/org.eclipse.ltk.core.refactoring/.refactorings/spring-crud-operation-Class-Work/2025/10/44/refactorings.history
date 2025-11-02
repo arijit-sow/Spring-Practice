@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename local variable &apos;books&apos; in &apos;jsp.springboot.CompanyController.getAllCompany()&apos; to &apos;company&apos;&#x0D;&#x0A;- Original project: &apos;spring-crud-operation-Class-Work&apos;&#x0D;&#x0A;- Original element: &apos;jsp.springboot.CompanyController.getAllCompany().books&apos;&#x0D;&#x0A;- Renamed element: &apos;books&apos;&#x0D;&#x0A;- Update references to refactored element" description="Rename local variable &apos;books&apos;" id="org.eclipse.jdt.ui.rename.local.variable" input="/src\/test\/java=/optional=/true=/=/maven.pomderived=/true=/=/test=/true=/&lt;jsp.springboot{CompanyController.java[CompanyController~getAllCompany@books!1869!1917!1883!1887!QList\&lt;QCompany;&gt;;!0!false" name="company" references="true" stamp="1761637452930" version="1.0"/>
+</session>

@@ -1,0 +1,24 @@
+package jsp.springmvc;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class MyController {
+	@GetMapping("/home")
+	public String homePage() {
+		return "home.jsp";
+	}
+	@GetMapping("/user")
+	public String userPage() {
+		return "user.jsp";
+	}
+	@GetMapping("/student")
+	public String getStudentInfo(Model m) {
+		m.addAttribute("sId","101");
+		m.addAttribute("sName","Arijit");
+		m.addAttribute("sAge","25");
+		return "student.jsp";
+	}
+}

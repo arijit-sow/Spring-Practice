@@ -1,0 +1,16 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Student Details</title>
+</head>
+<body>
+	<h1>Registration Success</h1>
+	<h1>Student Name : ${student.student.Name}</h1>
+	<h1>Student id : ${student.student.Id}</h1>
+	<h1>Student Age : ${student.student.Age}</h1>
+	<h1>Student Gender: ${student.student.Gender}</h1>
+</body>
+</html>
